@@ -1,0 +1,212 @@
+{
+  "_meta": {
+    "source_file": "app/data/ASCII/trancatg.txt",
+    "copybook": "CVTRA04Y",
+    "record_name": "TRAN-CAT-RECORD",
+    "record_length": 60,
+    "layout_length": 60,
+    "record_count": 18,
+    "short_records": 0,
+    "long_records": 0,
+    "records_with_nonblank_filler": 18,
+    "sign_encodings": {},
+    "fields": [
+      {
+        "name": "TRAN-TYPE-CD",
+        "offset": 0,
+        "length": 2,
+        "pic": "X(02)",
+        "type": "alphanumeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": false
+      },
+      {
+        "name": "TRAN-CAT-CD",
+        "offset": 2,
+        "length": 4,
+        "pic": "9(04)",
+        "type": "numeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": false
+      },
+      {
+        "name": "TRAN-CAT-TYPE-DESC",
+        "offset": 6,
+        "length": 50,
+        "pic": "X(50)",
+        "type": "alphanumeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": false
+      },
+      {
+        "name": "FILLER",
+        "offset": 56,
+        "length": 4,
+        "pic": "X(04)",
+        "type": "alphanumeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": true
+      }
+    ],
+    "dataset": "AWS.M2.CARDDEMO.TRANCATG.PS",
+    "key_fields": [
+      "TRAN-TYPE-CD",
+      "TRAN-CAT-CD"
+    ],
+    "amount_totals": {}
+  },
+  "records": [
+    {
+      "TRAN-TYPE-CD": "01",
+      "TRAN-CAT-CD": 1,
+      "TRAN-CAT-TYPE-DESC": "Regular Sales Draft",
+      "_raw": {
+        "TRAN-CAT-CD": "0001"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "01",
+      "TRAN-CAT-CD": 2,
+      "TRAN-CAT-TYPE-DESC": "Regular Cash Advance",
+      "_raw": {
+        "TRAN-CAT-CD": "0002"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "01",
+      "TRAN-CAT-CD": 3,
+      "TRAN-CAT-TYPE-DESC": "Convenience Check Debit",
+      "_raw": {
+        "TRAN-CAT-CD": "0003"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "01",
+      "TRAN-CAT-CD": 4,
+      "TRAN-CAT-TYPE-DESC": "ATM Cash Advance",
+      "_raw": {
+        "TRAN-CAT-CD": "0004"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "01",
+      "TRAN-CAT-CD": 5,
+      "TRAN-CAT-TYPE-DESC": "Interest Amount",
+      "_raw": {
+        "TRAN-CAT-CD": "0005"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "02",
+      "TRAN-CAT-CD": 1,
+      "TRAN-CAT-TYPE-DESC": "Cash payment",
+      "_raw": {
+        "TRAN-CAT-CD": "0001"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "02",
+      "TRAN-CAT-CD": 2,
+      "TRAN-CAT-TYPE-DESC": "Electronic payment",
+      "_raw": {
+        "TRAN-CAT-CD": "0002"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "02",
+      "TRAN-CAT-CD": 3,
+      "TRAN-CAT-TYPE-DESC": "Check payment",
+      "_raw": {
+        "TRAN-CAT-CD": "0003"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "03",
+      "TRAN-CAT-CD": 1,
+      "TRAN-CAT-TYPE-DESC": "Credit to Account",
+      "_raw": {
+        "TRAN-CAT-CD": "0001"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "03",
+      "TRAN-CAT-CD": 2,
+      "TRAN-CAT-TYPE-DESC": "Credit to Purchase balance",
+      "_raw": {
+        "TRAN-CAT-CD": "0002"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "03",
+      "TRAN-CAT-CD": 3,
+      "TRAN-CAT-TYPE-DESC": "Credit to Cash balance",
+      "_raw": {
+        "TRAN-CAT-CD": "0003"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "04",
+      "TRAN-CAT-CD": 1,
+      "TRAN-CAT-TYPE-DESC": "Zero dollar authorization",
+      "_raw": {
+        "TRAN-CAT-CD": "0001"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "04",
+      "TRAN-CAT-CD": 2,
+      "TRAN-CAT-TYPE-DESC": "Online purchase authorization",
+      "_raw": {
+        "TRAN-CAT-CD": "0002"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "04",
+      "TRAN-CAT-CD": 3,
+      "TRAN-CAT-TYPE-DESC": "Travel booking authorization",
+      "_raw": {
+        "TRAN-CAT-CD": "0003"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "05",
+      "TRAN-CAT-CD": 1,
+      "TRAN-CAT-TYPE-DESC": "Refund credit",
+      "_raw": {
+        "TRAN-CAT-CD": "0001"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "06",
+      "TRAN-CAT-CD": 1,
+      "TRAN-CAT-TYPE-DESC": "Fraud reversal",
+      "_raw": {
+        "TRAN-CAT-CD": "0001"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "06",
+      "TRAN-CAT-CD": 2,
+      "TRAN-CAT-TYPE-DESC": "Non-fraud reversal",
+      "_raw": {
+        "TRAN-CAT-CD": "0002"
+      }
+    },
+    {
+      "TRAN-TYPE-CD": "07",
+      "TRAN-CAT-CD": 1,
+      "TRAN-CAT-TYPE-DESC": "Sales draft credit adjustment",
+      "_raw": {
+        "TRAN-CAT-CD": "0001"
+      }
+    }
+  ]
+}

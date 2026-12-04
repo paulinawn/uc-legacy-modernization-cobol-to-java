@@ -1,0 +1,517 @@
+{
+  "_meta": {
+    "source_file": "app/data/ASCII/cardxref.txt",
+    "copybook": "CVACT03Y",
+    "record_name": "CARD-XREF-RECORD",
+    "record_length": 50,
+    "layout_length": 50,
+    "record_count": 50,
+    "short_records": 50,
+    "long_records": 0,
+    "records_with_nonblank_filler": 0,
+    "sign_encodings": {},
+    "fields": [
+      {
+        "name": "XREF-CARD-NUM",
+        "offset": 0,
+        "length": 16,
+        "pic": "X(16)",
+        "type": "alphanumeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": false
+      },
+      {
+        "name": "XREF-CUST-ID",
+        "offset": 16,
+        "length": 9,
+        "pic": "9(09)",
+        "type": "numeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": false
+      },
+      {
+        "name": "XREF-ACCT-ID",
+        "offset": 25,
+        "length": 11,
+        "pic": "9(11)",
+        "type": "numeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": false
+      },
+      {
+        "name": "FILLER",
+        "offset": 36,
+        "length": 14,
+        "pic": "X(14)",
+        "type": "alphanumeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": true
+      }
+    ],
+    "dataset": "AWS.M2.CARDDEMO.CARDXREF.PS",
+    "key_fields": [
+      "XREF-CARD-NUM"
+    ],
+    "amount_totals": {}
+  },
+  "records": [
+    {
+      "XREF-CARD-NUM": "0500024453765740",
+      "XREF-CUST-ID": 50,
+      "XREF-ACCT-ID": 50,
+      "_raw": {
+        "XREF-CUST-ID": "000000050",
+        "XREF-ACCT-ID": "00000000050"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "0683586198171516",
+      "XREF-CUST-ID": 27,
+      "XREF-ACCT-ID": 27,
+      "_raw": {
+        "XREF-CUST-ID": "000000027",
+        "XREF-ACCT-ID": "00000000027"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "0923877193247330",
+      "XREF-CUST-ID": 2,
+      "XREF-ACCT-ID": 2,
+      "_raw": {
+        "XREF-CUST-ID": "000000002",
+        "XREF-ACCT-ID": "00000000002"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "0927987108636232",
+      "XREF-CUST-ID": 20,
+      "XREF-ACCT-ID": 20,
+      "_raw": {
+        "XREF-CUST-ID": "000000020",
+        "XREF-ACCT-ID": "00000000020"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "0982496213629795",
+      "XREF-CUST-ID": 12,
+      "XREF-ACCT-ID": 12,
+      "_raw": {
+        "XREF-CUST-ID": "000000012",
+        "XREF-ACCT-ID": "00000000012"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "1014086565224350",
+      "XREF-CUST-ID": 44,
+      "XREF-ACCT-ID": 44,
+      "_raw": {
+        "XREF-CUST-ID": "000000044",
+        "XREF-ACCT-ID": "00000000044"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "1142167692878931",
+      "XREF-CUST-ID": 37,
+      "XREF-ACCT-ID": 37,
+      "_raw": {
+        "XREF-CUST-ID": "000000037",
+        "XREF-ACCT-ID": "00000000037"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "1561409106491600",
+      "XREF-CUST-ID": 35,
+      "XREF-ACCT-ID": 35,
+      "_raw": {
+        "XREF-CUST-ID": "000000035",
+        "XREF-ACCT-ID": "00000000035"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "2745303720002090",
+      "XREF-CUST-ID": 39,
+      "XREF-ACCT-ID": 39,
+      "_raw": {
+        "XREF-CUST-ID": "000000039",
+        "XREF-ACCT-ID": "00000000039"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "2760836797107565",
+      "XREF-CUST-ID": 24,
+      "XREF-ACCT-ID": 24,
+      "_raw": {
+        "XREF-CUST-ID": "000000024",
+        "XREF-ACCT-ID": "00000000024"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "2871968252812490",
+      "XREF-CUST-ID": 6,
+      "XREF-ACCT-ID": 6,
+      "_raw": {
+        "XREF-CUST-ID": "000000006",
+        "XREF-ACCT-ID": "00000000006"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "2940139362300449",
+      "XREF-CUST-ID": 22,
+      "XREF-ACCT-ID": 22,
+      "_raw": {
+        "XREF-CUST-ID": "000000022",
+        "XREF-ACCT-ID": "00000000022"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "2988091353094312",
+      "XREF-CUST-ID": 4,
+      "XREF-ACCT-ID": 4,
+      "_raw": {
+        "XREF-CUST-ID": "000000004",
+        "XREF-ACCT-ID": "00000000004"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "3260763612337560",
+      "XREF-CUST-ID": 10,
+      "XREF-ACCT-ID": 10,
+      "_raw": {
+        "XREF-CUST-ID": "000000010",
+        "XREF-ACCT-ID": "00000000010"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "3766281984155154",
+      "XREF-CUST-ID": 41,
+      "XREF-ACCT-ID": 41,
+      "_raw": {
+        "XREF-CUST-ID": "000000041",
+        "XREF-ACCT-ID": "00000000041"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "3940246016141489",
+      "XREF-CUST-ID": 19,
+      "XREF-ACCT-ID": 19,
+      "_raw": {
+        "XREF-CUST-ID": "000000019",
+        "XREF-ACCT-ID": "00000000019"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "3999169246375885",
+      "XREF-CUST-ID": 3,
+      "XREF-ACCT-ID": 3,
+      "_raw": {
+        "XREF-CUST-ID": "000000003",
+        "XREF-ACCT-ID": "00000000003"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "4011500891777367",
+      "XREF-CUST-ID": 13,
+      "XREF-ACCT-ID": 13,
+      "_raw": {
+        "XREF-CUST-ID": "000000013",
+        "XREF-ACCT-ID": "00000000013"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "4385271476627819",
+      "XREF-CUST-ID": 34,
+      "XREF-ACCT-ID": 34,
+      "_raw": {
+        "XREF-CUST-ID": "000000034",
+        "XREF-ACCT-ID": "00000000034"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "4534784102713951",
+      "XREF-CUST-ID": 36,
+      "XREF-ACCT-ID": 36,
+      "_raw": {
+        "XREF-CUST-ID": "000000036",
+        "XREF-ACCT-ID": "00000000036"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "4859452612877065",
+      "XREF-CUST-ID": 7,
+      "XREF-ACCT-ID": 7,
+      "_raw": {
+        "XREF-CUST-ID": "000000007",
+        "XREF-ACCT-ID": "00000000007"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "5407099850479866",
+      "XREF-CUST-ID": 21,
+      "XREF-ACCT-ID": 21,
+      "_raw": {
+        "XREF-CUST-ID": "000000021",
+        "XREF-ACCT-ID": "00000000021"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "5656830544981216",
+      "XREF-CUST-ID": 46,
+      "XREF-ACCT-ID": 46,
+      "_raw": {
+        "XREF-CUST-ID": "000000046",
+        "XREF-ACCT-ID": "00000000046"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "5671184478505844",
+      "XREF-CUST-ID": 18,
+      "XREF-ACCT-ID": 18,
+      "_raw": {
+        "XREF-CUST-ID": "000000018",
+        "XREF-ACCT-ID": "00000000018"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "5787351228879339",
+      "XREF-CUST-ID": 47,
+      "XREF-ACCT-ID": 47,
+      "_raw": {
+        "XREF-CUST-ID": "000000047",
+        "XREF-ACCT-ID": "00000000047"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "5975117516616077",
+      "XREF-CUST-ID": 42,
+      "XREF-ACCT-ID": 42,
+      "_raw": {
+        "XREF-CUST-ID": "000000042",
+        "XREF-ACCT-ID": "00000000042"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "6009619150674526",
+      "XREF-CUST-ID": 5,
+      "XREF-ACCT-ID": 5,
+      "_raw": {
+        "XREF-CUST-ID": "000000005",
+        "XREF-ACCT-ID": "00000000005"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "6349250331648509",
+      "XREF-CUST-ID": 15,
+      "XREF-ACCT-ID": 15,
+      "_raw": {
+        "XREF-CUST-ID": "000000015",
+        "XREF-ACCT-ID": "00000000015"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "6503535181795992",
+      "XREF-CUST-ID": 48,
+      "XREF-ACCT-ID": 48,
+      "_raw": {
+        "XREF-CUST-ID": "000000048",
+        "XREF-ACCT-ID": "00000000048"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "6509230362553816",
+      "XREF-CUST-ID": 30,
+      "XREF-ACCT-ID": 30,
+      "_raw": {
+        "XREF-CUST-ID": "000000030",
+        "XREF-ACCT-ID": "00000000030"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "6723000463207764",
+      "XREF-CUST-ID": 28,
+      "XREF-ACCT-ID": 28,
+      "_raw": {
+        "XREF-CUST-ID": "000000028",
+        "XREF-ACCT-ID": "00000000028"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "6727055190616014",
+      "XREF-CUST-ID": 16,
+      "XREF-ACCT-ID": 16,
+      "_raw": {
+        "XREF-CUST-ID": "000000016",
+        "XREF-ACCT-ID": "00000000016"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "6832676047698087",
+      "XREF-CUST-ID": 33,
+      "XREF-ACCT-ID": 33,
+      "_raw": {
+        "XREF-CUST-ID": "000000033",
+        "XREF-ACCT-ID": "00000000033"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "7026637615032277",
+      "XREF-CUST-ID": 31,
+      "XREF-ACCT-ID": 31,
+      "_raw": {
+        "XREF-CUST-ID": "000000031",
+        "XREF-ACCT-ID": "00000000031"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "7058267261837752",
+      "XREF-CUST-ID": 43,
+      "XREF-ACCT-ID": 43,
+      "_raw": {
+        "XREF-CUST-ID": "000000043",
+        "XREF-ACCT-ID": "00000000043"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "7094142751055551",
+      "XREF-CUST-ID": 32,
+      "XREF-ACCT-ID": 32,
+      "_raw": {
+        "XREF-CUST-ID": "000000032",
+        "XREF-ACCT-ID": "00000000032"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "7251508149188883",
+      "XREF-CUST-ID": 29,
+      "XREF-ACCT-ID": 29,
+      "_raw": {
+        "XREF-CUST-ID": "000000029",
+        "XREF-ACCT-ID": "00000000029"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "7379335634661142",
+      "XREF-CUST-ID": 45,
+      "XREF-ACCT-ID": 45,
+      "_raw": {
+        "XREF-CUST-ID": "000000045",
+        "XREF-ACCT-ID": "00000000045"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "7427684863423209",
+      "XREF-CUST-ID": 11,
+      "XREF-ACCT-ID": 11,
+      "_raw": {
+        "XREF-CUST-ID": "000000011",
+        "XREF-ACCT-ID": "00000000011"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "7443870988897530",
+      "XREF-CUST-ID": 38,
+      "XREF-ACCT-ID": 38,
+      "_raw": {
+        "XREF-CUST-ID": "000000038",
+        "XREF-ACCT-ID": "00000000038"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "8040580410348680",
+      "XREF-CUST-ID": 26,
+      "XREF-ACCT-ID": 26,
+      "_raw": {
+        "XREF-CUST-ID": "000000026",
+        "XREF-ACCT-ID": "00000000026"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "8112545834239735",
+      "XREF-CUST-ID": 23,
+      "XREF-ACCT-ID": 23,
+      "_raw": {
+        "XREF-CUST-ID": "000000023",
+        "XREF-ACCT-ID": "00000000023"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "8262593602473076",
+      "XREF-CUST-ID": 49,
+      "XREF-ACCT-ID": 49,
+      "_raw": {
+        "XREF-CUST-ID": "000000049",
+        "XREF-ACCT-ID": "00000000049"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "8517866958206008",
+      "XREF-CUST-ID": 14,
+      "XREF-ACCT-ID": 14,
+      "_raw": {
+        "XREF-CUST-ID": "000000014",
+        "XREF-ACCT-ID": "00000000014"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "8931369351894783",
+      "XREF-CUST-ID": 8,
+      "XREF-ACCT-ID": 8,
+      "_raw": {
+        "XREF-CUST-ID": "000000008",
+        "XREF-ACCT-ID": "00000000008"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "9056297931664011",
+      "XREF-CUST-ID": 25,
+      "XREF-ACCT-ID": 25,
+      "_raw": {
+        "XREF-CUST-ID": "000000025",
+        "XREF-ACCT-ID": "00000000025"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "9349107475869214",
+      "XREF-CUST-ID": 17,
+      "XREF-ACCT-ID": 17,
+      "_raw": {
+        "XREF-CUST-ID": "000000017",
+        "XREF-ACCT-ID": "00000000017"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "9501733721429893",
+      "XREF-CUST-ID": 9,
+      "XREF-ACCT-ID": 9,
+      "_raw": {
+        "XREF-CUST-ID": "000000009",
+        "XREF-ACCT-ID": "00000000009"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "9680294154603697",
+      "XREF-CUST-ID": 1,
+      "XREF-ACCT-ID": 1,
+      "_raw": {
+        "XREF-CUST-ID": "000000001",
+        "XREF-ACCT-ID": "00000000001"
+      }
+    },
+    {
+      "XREF-CARD-NUM": "9805583408996588",
+      "XREF-CUST-ID": 40,
+      "XREF-ACCT-ID": 40,
+      "_raw": {
+        "XREF-CUST-ID": "000000040",
+        "XREF-ACCT-ID": "00000000040"
+      }
+    }
+  ]
+}

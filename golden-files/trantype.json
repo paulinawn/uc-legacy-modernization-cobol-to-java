@@ -1,0 +1,84 @@
+{
+  "_meta": {
+    "source_file": "app/data/ASCII/trantype.txt",
+    "copybook": "CVTRA03Y",
+    "record_name": "TRAN-TYPE-RECORD",
+    "record_length": 60,
+    "layout_length": 60,
+    "record_count": 7,
+    "short_records": 0,
+    "long_records": 0,
+    "records_with_nonblank_filler": 7,
+    "sign_encodings": {},
+    "fields": [
+      {
+        "name": "TRAN-TYPE",
+        "offset": 0,
+        "length": 2,
+        "pic": "X(02)",
+        "type": "alphanumeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": false
+      },
+      {
+        "name": "TRAN-TYPE-DESC",
+        "offset": 2,
+        "length": 50,
+        "pic": "X(50)",
+        "type": "alphanumeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": false
+      },
+      {
+        "name": "FILLER",
+        "offset": 52,
+        "length": 8,
+        "pic": "X(08)",
+        "type": "alphanumeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": true
+      }
+    ],
+    "dataset": "AWS.M2.CARDDEMO.TRANTYPE.PS",
+    "key_fields": [
+      "TRAN-TYPE"
+    ],
+    "amount_totals": {}
+  },
+  "records": [
+    {
+      "TRAN-TYPE": "01",
+      "TRAN-TYPE-DESC": "Purchase"
+    },
+    {
+      "TRAN-TYPE": "02",
+      "TRAN-TYPE-DESC": "Payment"
+    },
+    {
+      "TRAN-TYPE": "03",
+      "TRAN-TYPE-DESC": "Credit"
+    },
+    {
+      "TRAN-TYPE": "04",
+      "TRAN-TYPE-DESC": "Authorization"
+    },
+    {
+      "TRAN-TYPE": "05",
+      "TRAN-TYPE-DESC": "Refund"
+    },
+    {
+      "TRAN-TYPE": "06",
+      "TRAN-TYPE-DESC": "Reversal"
+    },
+    {
+      "TRAN-TYPE": "07",
+      "TRAN-TYPE-DESC": "Adjustment"
+    }
+  ]
+}

@@ -1,0 +1,594 @@
+{
+  "_meta": {
+    "source_file": "app/data/ASCII/discgrp.txt",
+    "copybook": "CVTRA02Y",
+    "record_name": "DIS-GROUP-RECORD",
+    "record_length": 50,
+    "layout_length": 50,
+    "record_count": 51,
+    "short_records": 0,
+    "long_records": 0,
+    "records_with_nonblank_filler": 51,
+    "sign_encodings": {
+      "trailing-overpunch": 51
+    },
+    "fields": [
+      {
+        "name": "DIS-ACCT-GROUP-ID",
+        "offset": 0,
+        "length": 10,
+        "pic": "X(10)",
+        "type": "alphanumeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": false
+      },
+      {
+        "name": "DIS-TRAN-TYPE-CD",
+        "offset": 10,
+        "length": 2,
+        "pic": "X(02)",
+        "type": "alphanumeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": false
+      },
+      {
+        "name": "DIS-TRAN-CAT-CD",
+        "offset": 12,
+        "length": 4,
+        "pic": "9(04)",
+        "type": "numeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": false
+      },
+      {
+        "name": "DIS-INT-RATE",
+        "offset": 16,
+        "length": 6,
+        "pic": "S9(04)V99",
+        "type": "numeric",
+        "signed": true,
+        "scale": 2,
+        "usage": "DISPLAY",
+        "filler": false
+      },
+      {
+        "name": "FILLER",
+        "offset": 22,
+        "length": 28,
+        "pic": "X(28)",
+        "type": "alphanumeric",
+        "signed": false,
+        "scale": 0,
+        "usage": "DISPLAY",
+        "filler": true
+      }
+    ],
+    "dataset": "AWS.M2.CARDDEMO.DISCGRP.PS",
+    "key_fields": [
+      "DIS-ACCT-GROUP-ID",
+      "DIS-TRAN-TYPE-CD",
+      "DIS-TRAN-CAT-CD"
+    ],
+    "amount_totals": {
+      "DIS-INT-RATE": "375.00"
+    }
+  },
+  "records": [
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "01",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "01",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 25.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00250{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "01",
+      "DIS-TRAN-CAT-CD": 3,
+      "DIS-INT-RATE": 25.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0003",
+        "DIS-INT-RATE": "00250{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "01",
+      "DIS-TRAN-CAT-CD": 4,
+      "DIS-INT-RATE": 25.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0004",
+        "DIS-INT-RATE": "00250{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "02",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "02",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "02",
+      "DIS-TRAN-CAT-CD": 3,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0003",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "03",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "03",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "03",
+      "DIS-TRAN-CAT-CD": 3,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0003",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "04",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "04",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "04",
+      "DIS-TRAN-CAT-CD": 3,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0003",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "05",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "06",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "06",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "A000000000",
+      "DIS-TRAN-TYPE-CD": "07",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "01",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "01",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 25.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00250{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "01",
+      "DIS-TRAN-CAT-CD": 3,
+      "DIS-INT-RATE": 25.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0003",
+        "DIS-INT-RATE": "00250{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "01",
+      "DIS-TRAN-CAT-CD": 4,
+      "DIS-INT-RATE": 25.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0004",
+        "DIS-INT-RATE": "00250{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "02",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "02",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "02",
+      "DIS-TRAN-CAT-CD": 3,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0003",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "03",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "03",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "03",
+      "DIS-TRAN-CAT-CD": 3,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0003",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "04",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "04",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "04",
+      "DIS-TRAN-CAT-CD": 3,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0003",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "05",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "06",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "06",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 15.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00150{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "DEFAULT",
+      "DIS-TRAN-TYPE-CD": "07",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "01",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "01",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "01",
+      "DIS-TRAN-CAT-CD": 3,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0003",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "01",
+      "DIS-TRAN-CAT-CD": 4,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0004",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "02",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "02",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "02",
+      "DIS-TRAN-CAT-CD": 3,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0003",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "03",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "03",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "03",
+      "DIS-TRAN-CAT-CD": 3,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0003",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "04",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "04",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "04",
+      "DIS-TRAN-CAT-CD": 3,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0003",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "05",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "06",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "06",
+      "DIS-TRAN-CAT-CD": 2,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0002",
+        "DIS-INT-RATE": "00000{"
+      }
+    },
+    {
+      "DIS-ACCT-GROUP-ID": "ZEROAPR",
+      "DIS-TRAN-TYPE-CD": "07",
+      "DIS-TRAN-CAT-CD": 1,
+      "DIS-INT-RATE": 0.0,
+      "_raw": {
+        "DIS-TRAN-CAT-CD": "0001",
+        "DIS-INT-RATE": "00000{"
+      }
+    }
+  ]
+}

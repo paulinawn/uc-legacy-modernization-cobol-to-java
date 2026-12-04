@@ -39,7 +39,7 @@ def test_cli_reconcile_passes():
 def test_cli_diff_golden_vs_seed():
     res = _run("diff", "golden-files/acctdata.json", "app/data/ASCII/acctdata.txt")
     assert res.returncode == 0, res.stdout
-    assert json.loads(res.stdout)["mismatch_count"] == 0
+    assert json.loads(res.stdout)["failures"] == 0
 
 
 def test_cli_diff_reports_mismatch(tmp_path):
@@ -51,7 +51,8 @@ def test_cli_diff_reports_mismatch(tmp_path):
     res = _run("diff", "golden-files/acctdata.json", str(alt))
     assert res.returncode == 1
     m = json.loads(res.stdout)["mismatches"][0]
-    assert (m["field_name"], m["offset"], m["record_index"]) == ("ACCT-CURR-BAL", 12, 2)
+    assert (m["field_name"], m["offset"], m["record_index"], m["kind"]) == ("ACCT-CURR-BAL", 12, 2, "VALUE_DIFF")
+    assert _run("diff", "golden-files/acctdata.json", str(alt), "--tolerance", "ACCT-CURR-BAL=99999").returncode == 0
 
 
 def test_cli_parse_and_layout(tmp_path):

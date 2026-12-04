@@ -24,6 +24,10 @@ from typing import Dict, List, Optional
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DEFAULT_CPY_DIR = os.path.join(REPO_ROOT, "app", "cpy")
+# Layouts of program-local records (FD/WORKING-STORAGE, not in a copybook),
+# e.g. the 430-byte DALYREJS record and CBACT01C's output files.
+LOCAL_LAYOUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "layouts")
+SEARCH_DIRS = (DEFAULT_CPY_DIR, os.path.join(REPO_ROOT, "app", "cpy-bms"), LOCAL_LAYOUT_DIR)
 
 _PIC_REPEAT = re.compile(r"([A-Z9])\((\d+)\)")
 
@@ -235,23 +239,27 @@ def parse_copybook_text(text: str, copybook: str = "") -> List[Dict]:
     return layouts
 
 
-def parse_copybook(name_or_path: str, cpy_dir: str = DEFAULT_CPY_DIR) -> List[Dict]:
-    path = name_or_path
-    if not os.path.exists(path):
+def find_copybook(name_or_path: str, cpy_dir: Optional[str] = None) -> str:
+    if os.path.exists(name_or_path):
+        return name_or_path
+    dirs = (cpy_dir,) if cpy_dir else SEARCH_DIRS
+    for d in dirs:
         for ext in (".cpy", ".CPY", ""):
-            cand = os.path.join(cpy_dir, name_or_path + ext)
-            if os.path.exists(cand):
-                path = cand
-                break
-        else:
-            raise CopybookError(f"copybook not found: {name_or_path}")
+            cand = os.path.join(d, name_or_path + ext)
+            if os.path.isfile(cand):
+                return cand
+    raise CopybookError(f"copybook not found: {name_or_path}")
+
+
+def parse_copybook(name_or_path: str, cpy_dir: Optional[str] = None) -> List[Dict]:
+    path = find_copybook(name_or_path, cpy_dir)
     name = os.path.splitext(os.path.basename(path))[0].upper()
     with open(path, encoding="latin-1") as fh:
         return parse_copybook_text(fh.read(), name)
 
 
 def load_layout(copybook: str, record: Optional[str] = None,
-                cpy_dir: str = DEFAULT_CPY_DIR) -> Dict:
+                cpy_dir: Optional[str] = None) -> Dict:
     """Return the layout of ``record`` (default: first 01 level) in ``copybook``."""
     layouts = parse_copybook(copybook, cpy_dir)
     if not layouts:

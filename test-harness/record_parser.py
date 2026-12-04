@@ -60,6 +60,46 @@ def decode_zoned(raw: str, scale: int = 0, signed: bool = True) -> Optional[Deci
     if sign < 0 and not signed:
         raise DecodeError(f"negative value in unsigned field: {raw!r}")
     value = Decimal(int(s)) * sign
+    if value == 0:
+        value = Decimal(0)  # COBOL -0 ("}") equals +0; the encoding stays in _raw
+    return value.scaleb(-scale) if scale else value
+
+
+def encode_zoned(value, digits: int, scale: int = 0, signed: bool = True,
+                 style: str = "trailing-overpunch") -> str:
+    """Encode a number as DISPLAY zoned text (inverse of decode_zoned)."""
+    d = Decimal(str(value)).scaleb(scale)
+    if d != d.to_integral_value():
+        raise ValueError(f"{value} has more than {scale} decimals")
+    n = int(d)
+    if n < 0 and not signed:
+        raise ValueError(f"negative value for unsigned field: {value}")
+    body = str(abs(n)).rjust(digits, "0")
+    if len(body) > digits:
+        raise ValueError(f"{value} overflows {digits} digits")
+    if not signed:
+        return body
+    if style == "trailing-overpunch":
+        table = "}JKLMNOPQR" if n < 0 else "{ABCDEFGHI"
+        return body[:-1] + table[int(body[-1])]
+    if style == "leading-separate":
+        return ("-" if n < 0 else "+") + body
+    if style == "trailing-separate":
+        return body + ("-" if n < 0 else "+")
+    raise ValueError(f"unknown sign style {style}")
+
+
+def encode_comp3(value, digits: int, scale: int = 0, signed: bool = True) -> bytes:
+    n = int(Decimal(str(value)).scaleb(scale))
+    nib = str(abs(n)).rjust(digits, "0")
+    if len(nib) % 2 == 0:
+        nib = "0" + nib
+    sign = ("d" if n < 0 else "c") if signed else "f"
+    return bytes.fromhex(nib + sign)
+
+
+def decode_binary(data: bytes, scale: int = 0, signed: bool = True) -> Decimal:
+    value = Decimal(int.from_bytes(data, "big", signed=signed))
     return value.scaleb(-scale) if scale else value
 
 
@@ -80,9 +120,13 @@ def sign_style(raw: str) -> str:
 
 
 def decode_comp3(data: bytes, scale: int = 0) -> Decimal:
-    nibbles = "".join(f"{b:02x}" for b in data)
+    nibbles = data.hex()
     digits, sign = nibbles[:-1], nibbles[-1]
+    if not digits.isdigit() or sign not in "abcdef":
+        raise DecodeError(f"invalid packed decimal: {nibbles}")
     value = Decimal(int(digits or "0")) * (-1 if sign in "bd" else 1)
+    if value == 0:
+        value = Decimal(0)
     return value.scaleb(-scale) if scale else value
 
 
@@ -157,9 +201,17 @@ def parse_file(path: str, copybook: str, record: Optional[str] = None,
 
 
 class DecimalEncoder(json.JSONEncoder):
+    """Decimals become JSON numbers. Copybook amounts have <= 15 significant
+    digits, so the float form round-trips exactly; load with ``load_records``
+    (``parse_float=Decimal``) to get exact decimals back."""
+
     def default(self, o):
         if isinstance(o, Decimal):
-            return int(o) if o == o.to_integral_value() and o.as_tuple().exponent >= 0 else float(o)
+            if o == o.to_integral_value() and o.as_tuple().exponent >= 0:
+                return int(o)
+            if len(o.as_tuple().digits) > 15 or Decimal(repr(float(o))) != o:
+                raise ValueError(f"{o} cannot be represented exactly as a JSON number")
+            return float(o)
         return super().default(o)
 
 
@@ -171,9 +223,112 @@ def load_records(path: str, copybook: Optional[str] = None) -> Dict:
     """Load a golden JSON file, or parse a fixed-width file with ``copybook``."""
     if path.endswith(".json"):
         with open(path, encoding="utf-8") as fh:
-            return json.load(fh)
+            return json.load(fh, parse_float=Decimal)
     if copybook is None:
         from datasets import lookup
         ds = lookup(path)
         return parse_file(path, ds["copybook"], lrecl=ds["lrecl"])
     return parse_file(path, copybook)
+
+
+# --- binary / mainframe-format files -------------------------------------
+CODEPAGES = {"ascii": "latin-1", "ebcdic": "cp037"}
+
+
+def iter_binary_records(path: str, lrecl: int, recfm: str = "FB") -> Iterator[bytes]:
+    """Yield raw records of a fixed (F/FB) or variable (V/VB, with RDWs) file."""
+    with open(path, "rb") as fh:
+        data = fh.read()
+    if recfm.upper().startswith("V"):
+        pos = 0
+        while pos + 4 <= len(data):
+            length = int.from_bytes(data[pos:pos + 2], "big")
+            if length < 4:
+                raise DecodeError(f"bad RDW at byte {pos}")
+            yield data[pos + 4:pos + length]
+            pos += length
+        return
+    if len(data) % lrecl:
+        raise DecodeError(f"{path}: size {len(data)} is not a multiple of LRECL {lrecl}")
+    for pos in range(0, len(data), lrecl):
+        yield data[pos:pos + lrecl]
+
+
+def parse_binary_record(data: bytes, layout: Dict, codepage: str = "ascii") -> Dict:
+    """Slice a raw record; DISPLAY fields use ``codepage``, COMP/COMP-3 are binary."""
+    enc = CODEPAGES.get(codepage, codepage)
+    rec = data.ljust(layout["length"], " ".encode(enc))
+    out, raw = {}, {}
+    for f in data_fields(layout):
+        chunk = rec[f["offset"]:f["offset"] + f["length"]]
+        if f["type"] == "numeric" and f["usage"] in ("COMP-3", "PACKED-DECIMAL"):
+            out[f["name"]], raw[f["name"]] = decode_comp3(chunk, f["scale"]), "x'" + chunk.hex() + "'"
+            continue
+        if f["type"] == "numeric" and f["usage"] != "DISPLAY":
+            out[f["name"]] = decode_binary(chunk, f["scale"], f["signed"])
+            raw[f["name"]] = "x'" + chunk.hex() + "'"
+            continue
+        text = chunk.decode(enc)
+        out[f["name"]] = decode_field(f, text)
+        if f["type"] == "numeric":
+            raw[f["name"]] = text
+    if raw:
+        out["_raw"] = raw
+    return out
+
+
+def parse_binary_file(path: str, copybook: str, record: Optional[str] = None,
+                      lrecl: Optional[int] = None, recfm: str = "FB",
+                      codepage: str = "ascii") -> Dict:
+    """Parse a mainframe-format file (no line ends; may contain COMP/COMP-3)."""
+    layout = load_layout(copybook, record)
+    lrecl = lrecl or layout["length"]
+    records = [parse_binary_record(r, layout, codepage)
+               for r in iter_binary_records(path, lrecl, recfm)]
+    meta = {"source_file": path, "copybook": layout["copybook"], "record_name": layout["record"],
+            "record_length": lrecl, "layout_length": layout["length"], "recfm": recfm,
+            "codepage": codepage, "record_count": len(records),
+            "fields": [{k: f[k] for k in ("name", "offset", "length", "pic", "type", "signed",
+                                          "scale", "usage", "filler")}
+                       for f in layout["fields"] if not f["redefines"]]}
+    return {"_meta": meta, "records": records}
+
+
+def encode_record(values: Dict, layout: Dict, sign_style_: str = "trailing-overpunch") -> str:
+    """Build a DISPLAY-format fixed-width record (text) from field values."""
+    buf = [" "] * layout["length"]
+    for f in data_fields(layout):
+        if f["type"] == "numeric" and f["usage"] != "DISPLAY":
+            raise ValueError(f"{f['name']}: use encode_binary_record for {f['usage']}")
+        v = values.get(f["name"])
+        if f["type"] == "numeric":
+            text = encode_zoned(v or 0, f["digits"], f["scale"], f["signed"], sign_style_)
+        else:
+            text = ("" if v is None else str(v))[:f["length"]].ljust(f["length"])
+        buf[f["offset"]:f["offset"] + f["length"]] = list(text)
+    return "".join(buf)
+
+
+def encode_binary_record(values: Dict, layout: Dict, codepage: str = "ascii") -> bytes:
+    """Build a raw record including COMP/COMP-3 fields."""
+    enc = CODEPAGES.get(codepage, codepage)
+    buf = bytearray(" ".encode(enc) * layout["length"])
+    for f in data_fields(layout):
+        v = values.get(f["name"])
+        if f["type"] == "numeric" and f["usage"] in ("COMP-3", "PACKED-DECIMAL"):
+            chunk = encode_comp3(v or 0, f["digits"], f["scale"], f["signed"])
+        elif f["type"] == "numeric" and f["usage"] != "DISPLAY":
+            n = int(Decimal(str(v or 0)).scaleb(f["scale"]))
+            chunk = n.to_bytes(f["length"], "big", signed=f["signed"])
+        elif f["type"] == "numeric":
+            chunk = encode_zoned(v or 0, f["digits"], f["scale"], f["signed"]).encode(enc)
+        else:
+            chunk = ("" if v is None else str(v))[:f["length"]].ljust(f["length"]).encode(enc)
+        buf[f["offset"]:f["offset"] + f["length"]] = chunk
+    return bytes(buf)
+
+
+def write_text_file(path: str, records: List[Dict], layout: Dict) -> None:
+    with open(path, "w", encoding="latin-1", newline="\n") as fh:
+        for r in records:
+            fh.write(encode_record(r, layout) + "\n")

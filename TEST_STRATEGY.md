@@ -90,18 +90,38 @@ Golden tests use `test-harness/compare.py`, never a raw text diff:
 
 * Records are sliced by copybook. Alphanumeric values are right-trimmed, so
   trailing FILLER and space padding never cause a diff. FILLER is not compared.
-* Numeric DISPLAY fields are decoded to decimals (overpunch sign, implied V)
-  and compared as numbers. `00000001940{` and `194.00` are equal.
-* Timestamps are masked by pattern: `*-PROC-TS`, `*-ORIG-TS` and
-  `*-TIMESTAMP` by default (`--mask` overrides). A masked field must still
-  be present. Format checks on it (`YYYY-MM-DD-HH.MM.SS.ffffff`) belong in the
-  contract tests (§4).
+* The comparison policy comes from each field's PIC:
+  * `X` fields are right-trimmed and then compared exactly.
+  * `9` and `S9(n)V99` fields are decoded to exact `Decimal` values and
+    compared with no tolerance. Decoding covers trailing or leading
+    overpunch, separate sign, the implied V, COMP and COMP-3. Golden JSON is
+    loaded with `parse_float=Decimal`, so floats never enter a comparison.
+  * `00000001940{`, `+00000019400` and `194.00` are therefore equal, and
+    `-0` (`}`) equals `0`.
+* Each difference is classified:
+  * `VALUE_DIFF`: the decoded values differ. This always fails.
+  * `FORMAT_DIFF`: the values are equal but the stored encoding in `_raw`
+    differs, for example `0000009190}` vs `-0000091900`, or packed vs display
+    `CURR-CYC-DEBIT` in CBACT01C. This fails until the field is whitelisted
+    with `--format-waiver FIELD`.
+* There is no global numeric tolerance, and `diff(tolerance=0.01)` raises an
+  error. A tolerance can only be granted per field
+  (`--tolerance DIS-INT-RATE=0.01`), and each one is a documented waiver.
+* Only `*-PROC-TS` is masked by default. `TRAN-ORIG-TS` is carried through
+  unchanged by POSTTRAN and is compared. Mask ORIG-TS explicitly for programs
+  that generate it (INTCALC: `--mask '*-PROC-TS' '*-ORIG-TS'`). A masked field
+  must still be present, and its format is checked separately
+  (`posttran.TRAN-PROC-TS_format`).
 * Records are matched by primary key (`--key`, defaulting to the dataset key)
   so that ordering differences surface as `<missing>`/`<extra>` and not as
   cascades. When output order is itself a requirement (sorted GDGs, reports),
   run a separate positional diff (`--positional`).
 * Each mismatch is reported as
-  `{record_index, key, field_name, offset, expected, actual}`.
+  `{kind, record_index, key, field_name, offset, expected, actual, expected_raw, actual_raw, waived}`.
+* Mainframe-format outputs (binary COMP/COMP-3, RECFM V/VB with RDWs, EBCDIC)
+  are parsed with `diff --binary --recfm VB --codepage ebcdic`. Program-local
+  record layouts (the DALYREJS record, CBACT01C's PSCOMP/ARRYPS/VBPS) live in
+  `test-harness/layouts/`.
 
 ---
 
@@ -143,8 +163,12 @@ Differential tests run COBOL and Java side by side on identical inputs.
 | Report layout | TRANREPT and statement lines | Field-level after slicing. Edited amounts (`-ZZZ,ZZZ,ZZZ.ZZ`) are parsed back to numbers and compared exactly. |
 | Record order | sorted outputs (TRANSACT.DALY, TRXFL, COMBINED) | Exact positional order |
 
-Tolerances are configured per field pattern (`compare.diff(..., tolerance={"*-AMT": 0})`).
-A non-zero monetary tolerance needs an explicit, documented waiver.
+Tolerances are configured per field pattern only
+(`compare.diff(..., tolerance={"DIS-INT-RATE": "0.01"})`, or on the command line
+`--tolerance DIS-INT-RATE=0.01`). A global tolerance is rejected. A non-zero
+monetary tolerance needs an explicit, documented waiver. An accepted encoding
+difference (for example, Java writing `-` instead of an overpunch) is a
+per-field `--format-waiver`, never a tolerance.
 
 ### 2.3 DB / VSAM state comparison
 

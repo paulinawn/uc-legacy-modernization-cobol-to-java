@@ -33,4 +33,14 @@ DATASETS = {
 
 
 def lookup(filename: str) -> dict:
-    return DATASETS[os.path.basename(filename)]
+    name = os.path.basename(filename)
+    return DATASETS[name] if name in DATASETS else OUTPUT_DATASETS[name]
+
+
+# Job outputs (no seed file); used by the POSTTRAN reconciliation.
+OUTPUT_DATASETS = {
+    "transact.txt": {"copybook": "CVTRA05Y", "lrecl": 350, "key": ["TRAN-ID"],
+                     "dsn": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"},
+    "dalyrejs.txt": {"copybook": "DALYREJS", "lrecl": 430, "key": ["DALYTRAN-ID"],
+                     "dsn": "AWS.M2.CARDDEMO.DALYREJS(+1)"},
+}

@@ -13,7 +13,7 @@ Conventions:
 
 - Offsets are 0-based byte offsets (JCL SORT/AIX positions are 1-based: add 1).
 - Alphanumeric fields are right-trimmed; FILLER is omitted from records but listed in `_meta.fields`.
-- Numeric DISPLAY fields are decoded to JSON numbers with the implied decimal applied (`S9(10)V99` `00000001940{` -> `194.0`). The original text is kept in `_raw` for every numeric field.
+- Numeric DISPLAY fields are decoded to JSON numbers with the implied decimal applied (`S9(10)V99` `00000001940{` -> `194.0`). The original text is kept in `_raw` for every numeric field. `record_parser.load_records` reads the JSON with `parse_float=Decimal`, so comparisons are exact. The writer refuses any value that would not round-trip exactly.
 - Every signed field in the seed files uses **trailing overpunch** (`{`/`A`-`I` = +0..+9, `}`/`J`-`R` = -0..-9); the parser also accepts leading overpunch and separate `+`/`-` signs (`_meta.sign_encodings`).
 - `cardxref.txt` lines are 36 bytes (trailing 14-byte FILLER trimmed); they are padded to LRECL 50 (`short_records: 50`).
 - `trancatg.txt`, `trantype.txt` and `tcatbal.txt` contain CRLF line endings; they are stripped. Their FILLER holds `0` characters, not spaces (`records_with_nonblank_filler`).

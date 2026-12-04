@@ -155,19 +155,30 @@ Business rules, in program order:
 7. **Not validated:** `DALYTRAN-TYPE-CD` and `DALYTRAN-CAT-CD` are not checked
    against TRANTYPE or TRANCATG. The harness checks them on the input instead.
 
-Reconciliation checks:
+Reconciliation checks. All of them are implemented in
+`reconcile.reconcile_posttran(before, after, rc, sysout, expected_reasons)`.
+Run them with:
 
-| # | Check | Harness |
+```bash
+python test-harness/cli.py posttran reconcile --before <inputs dir> --after <outputs dir> \
+    --rc <RC> --processed <n> --rejected <m>
+```
+
+`posttran_model.py` is an executable version of the rules above (seed result:
+262 posted, 38 rejected with reason 102, RC 4). `cli.py posttran model`
+writes its expected outputs.
+
+| # | Check | Harness check name |
 |---|---|---|
-| P1 | `count(DALYTRAN)` = `count(TRANSACT written)` + `count(DALYREJS)` = SYSOUT processed. Rejected = SYSOUT rejected. | `check_count_balance("posttran", 300, {"posted": n, "rejected": m})` |
-| P2 | `sum(DALYTRAN-AMT)` = sum(posted `TRAN-AMT`) + sum(rejected amounts). Seed input total is 104801.54. | `check_sum` on each output |
-| P3 | Delta of sum(`ACCT-CURR-BAL`) = sum(posted amounts). The same holds per account. | `compare.diff` of before/after ACCTDATA plus `check_sum` |
-| P4 | Delta of `ACCT-CURR-CYC-CREDIT` = sum(posted amounts >= 0). Delta of `ACCT-CURR-CYC-DEBIT` = sum(posted amounts < 0), per account. | per-account aggregation |
-| P5 | Delta of sum(`TRAN-CAT-BAL`) = sum(posted amounts), per (acct, type, cat). New TCATBAL rows = distinct new keys. | `check_sum`, `check_unique` |
-| P6 | Every posted `TRAN-CARD-NUM` is in xref. Every reject with reason 100 is not in xref. Every reject with reason 101 has an xref record but no account. | `check_ref` |
-| P7 | Every reject with 102 or 103 meets its condition when recomputed from the before-image of ACCTDATA, taken in input order because balances change as records post | replay script |
-| P8 | Posted `TRAN-ID` values are unique, and every posted ID is in DALYTRAN | `check_unique`, `check_ref` |
-| P9 | RC = 4 if and only if rejects > 0 | job log |
+| P1 | `count(DALYTRAN)` = `count(TRANSACT written)` + `count(DALYREJS)` = SYSOUT processed. Rejected = SYSOUT rejected. | `balance:posttran.records`, `posttran.each_input_lands_once`, `posttran.sysout_counts` |
+| P2 | `sum(DALYTRAN-AMT)` = sum(posted `TRAN-AMT`) + sum(rejected amounts). Seed input total is 104801.54. Also: sum(accepted DALYTRAN-AMT) = sum(new TRAN-AMT). | `posttran.sum_in_eq_posted_plus_rejected`, `posttran.sum_posted_eq_accepted` |
+| P3 | Delta of sum(`ACCT-CURR-BAL`) = sum(posted amounts). The same holds per account. Non-balance account fields must not change. | `posttran.account_balance_delta`, `posttran.account_other_fields_unchanged` |
+| P4 | Delta of `ACCT-CURR-CYC-CREDIT` = sum(posted amounts >= 0). Delta of `ACCT-CURR-CYC-DEBIT` = sum(posted amounts < 0), per account (`-0` counts as >= 0, as in COBOL). | `posttran.cycle_credit_debit_split` |
+| P5 | Delta of sum(`TRAN-CAT-BAL`) = sum(posted amounts), per (acct, type, cat). New TCATBAL rows = distinct new keys. Three-way total: sum(TRAN-AMT) = delta of ACCT-CURR-BAL = delta of TRAN-CAT-BAL. | `posttran.tcatbal_crossfoot`, `posttran.money_conserved_3way` |
+| P6 | Every posted `TRAN-CARD-NUM` is in xref. Every reject with reason 100 is not in xref. Every reject with reason 101 has an xref record but no account. | `posttran.posted_card_resolves_to_account` |
+| P7 | Every reject with 102 or 103 meets its condition when recomputed from the before-image of ACCTDATA, taken in input order because balances change as records post. Reasons are in {100, 101, 102, 103}, and the distribution matches the expected one. | `posttran.decisions_match_rules`, `posttran.reject_reasons_valid`, `posttran.reject_reason_distribution` |
+| P8 | Posted `TRAN-ID` values are unique, and every posted ID is in DALYTRAN. Every copied field (type, category, description, merchant fields, card, `TRAN-ORIG-TS`) equals its DALYTRAN source exactly. Only `TRAN-PROC-TS` is generated, and it must match `YYYY-MM-DD-HH.MM.SS.ffffff`. | `unique:posttran.TRAN-ID`, `posttran.fields_carried_through`, `posttran.TRAN-PROC-TS_format` |
+| P9 | RC = 4 if and only if rejects > 0 | `posttran.rc_iff_rejects` (`--rc`) |
 | P10 | One new `DALYREJS` generation per run, and the GDG keeps at most 5 | LISTCAT |
 
 ### INTCALC - CBACT04C (monthly interest), `PARM='2022071800'`
